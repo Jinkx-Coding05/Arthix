@@ -1,0 +1,20 @@
+{
+  "decision_id": "d_000001",
+  "decision": "AUTO_PAY",
+  "reason_codes": [],
+  "reason_en": "All checks passed. Approved for automatic test payment.",
+  "reason_hi": "Sabhi checks pass hue. Automatic test payment ke liye approved.",
+  "payable_amount": "1234.56",
+  "payee_masked": "XXXX1001",
+  "checks": [
+    {"id": "C1", "passed": true},
+    {"id": "C2", "passed": true},
+    {"id": "C3", "passed": true},
+    {"id": "C4", "passed": true},
+    {"id": "C5", "passed": true},
+    {"id": "C6", "passed": true},
+    {"id": "C7", "passed": true},
+    {"id": "C8", "passed": true},
+    {"id": "C9", "passed": true}
+  ]
+}
