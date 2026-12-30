@@ -1,0 +1,15 @@
+{
+  "invoice": {
+    "supplier_name": "Sharma Packaging Pvt Ltd",
+    "invoice_no": "INV-2026-042",
+    "invoice_date": "2026-12-29",
+    "po_number": "PO-2026-001",
+    "total_amount": "1234.56",
+    "currency": "INR",
+    "bank_account": null,
+    "ifsc": null,
+    "notes_text": null,
+    "language": "en"
+  },
+  "confidence": 0.92
+}
