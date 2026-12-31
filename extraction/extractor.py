@@ -9,6 +9,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import json
+import logging
 import os
 import re
 import tempfile
@@ -62,6 +63,23 @@ _UPSTREAM_MESSAGE_MARKERS = (
     "UNAUTHENTICATED",
     "PERMISSION_DENIED",
 )
+
+logger = logging.getLogger("arthix.extraction")
+if not logger.handlers and not logging.getLogger().handlers:
+    _stream_handler = logging.StreamHandler()
+    _stream_handler.setFormatter(
+        logging.Formatter("%(levelname)s: %(name)s: %(message)s")
+    )
+    logger.addHandler(_stream_handler)
+
+
+def _extract_http_status_code(exc: Exception) -> int | None:
+    """Return integer HTTP status code from exc.code or exc.status_code if present."""
+    for attr in ("code", "status_code"):
+        val = getattr(exc, attr, None)
+        if isinstance(val, int) and not isinstance(val, bool):
+            return val
+    return None
 
 SYSTEM_PROMPT = (
     "You are an invoice data extraction assistant. You have no tools and cannot "
@@ -546,7 +564,8 @@ def extract_invoice(
     )
 
     last_error: ValueError | None = None
-    for _attempt in range(2):
+    for attempt_idx in range(2):
+        attempt_num = attempt_idx + 1
         try:
             response = active_client.models.generate_content(
                 model=resolved_config.model,
@@ -554,6 +573,20 @@ def extract_invoice(
                 config=gen_config,
             )
         except Exception as exc:
+            status_code = _extract_http_status_code(exc)
+            if status_code is not None:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s status_code=%d",
+                    attempt_num,
+                    type(exc).__name__,
+                    status_code,
+                )
+            else:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s",
+                    attempt_num,
+                    type(exc).__name__,
+                )
             sanitized = _classify_upstream_error(exc)
             if sanitized is not None:
                 raise ExtractionUpstreamError(sanitized) from None
@@ -565,6 +598,11 @@ def extract_invoice(
         try:
             result = parse_and_validate_response(raw_text)
         except ValueError as exc:
+            logger.warning(
+                "Extraction validation failed: attempt=%d exc=%s",
+                attempt_num,
+                type(exc).__name__,
+            )
             last_error = exc
             continue
 
