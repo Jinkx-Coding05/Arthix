@@ -13,6 +13,7 @@ import logging
 import os
 import re
 import tempfile
+import time
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -32,6 +33,10 @@ MAX_IMAGE_BYTES = 8 * 1024 * 1024  # 8 MB
 MAX_TEXT_CHARS = 20_000
 GEMINI_TIMEOUT_SECONDS = 30
 GEMINI_TIMEOUT_MS = GEMINI_TIMEOUT_SECONDS * 1000
+UPSTREAM_RETRY_STATUS_CODE = 503
+UPSTREAM_MAX_RETRIES = 2  # 3 calls total per validation attempt
+UPSTREAM_RETRY_BACKOFF_SECONDS: tuple[int, ...] = (2, 4)
+VALIDATION_MAX_ATTEMPTS = 2  # 1 initial + 1 validation retry
 
 ALLOWED_IMAGE_MIME_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
 ALLOWED_LANGUAGES = frozenset({"en", "hi", "mr", "mixed"})
@@ -505,6 +510,51 @@ def _build_contents(
     ]
 
 
+def _call_generate_content_with_retry(
+    active_client: Any,
+    *,
+    model: str,
+    contents: list[Any],
+    config: types.GenerateContentConfig,
+) -> Any:
+    """Call generate_content, retrying only HTTP 503 up to UPSTREAM_MAX_RETRIES times."""
+    for upstream_attempt in range(1, UPSTREAM_MAX_RETRIES + 2):
+        try:
+            return active_client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config,
+            )
+        except Exception as exc:
+            status_code = _extract_http_status_code(exc)
+            if status_code is not None:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s status_code=%d",
+                    upstream_attempt,
+                    type(exc).__name__,
+                    status_code,
+                )
+            else:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s",
+                    upstream_attempt,
+                    type(exc).__name__,
+                )
+            if (
+                status_code == UPSTREAM_RETRY_STATUS_CODE
+                and upstream_attempt <= UPSTREAM_MAX_RETRIES
+            ):
+                time.sleep(UPSTREAM_RETRY_BACKOFF_SECONDS[upstream_attempt - 1])
+                continue
+            sanitized = _classify_upstream_error(exc)
+            if sanitized is not None:
+                raise ExtractionUpstreamError(sanitized) from None
+            raise ExtractionUpstreamError(
+                "Extraction service unavailable: upstream error"
+            ) from None
+    raise ExtractionUpstreamError("Extraction service unavailable: upstream error")
+
+
 def extract_invoice(
     *,
     text: str | None = None,
@@ -564,35 +614,14 @@ def extract_invoice(
     )
 
     last_error: ValueError | None = None
-    for attempt_idx in range(2):
+    for attempt_idx in range(VALIDATION_MAX_ATTEMPTS):
         attempt_num = attempt_idx + 1
-        try:
-            response = active_client.models.generate_content(
-                model=resolved_config.model,
-                contents=contents,
-                config=gen_config,
-            )
-        except Exception as exc:
-            status_code = _extract_http_status_code(exc)
-            if status_code is not None:
-                logger.warning(
-                    "Extraction upstream failure: attempt=%d exc=%s status_code=%d",
-                    attempt_num,
-                    type(exc).__name__,
-                    status_code,
-                )
-            else:
-                logger.warning(
-                    "Extraction upstream failure: attempt=%d exc=%s",
-                    attempt_num,
-                    type(exc).__name__,
-                )
-            sanitized = _classify_upstream_error(exc)
-            if sanitized is not None:
-                raise ExtractionUpstreamError(sanitized) from None
-            raise ExtractionUpstreamError(
-                "Extraction service unavailable: upstream error"
-            ) from None
+        response = _call_generate_content_with_retry(
+            active_client,
+            model=resolved_config.model,
+            contents=contents,
+            config=gen_config,
+        )
 
         raw_text = getattr(response, "text", None)
         try:
