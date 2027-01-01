@@ -46,3 +46,6 @@
 - **Manual baseline pending:** `eval/baseline/answers.csv` has 0 filled rows (20 blank rows) and no `eval/baseline/result.md`. Note also the `spent_before` hint limitation documented in `eval/baseline/README.md`.
 - **`/evaluate` latency:** measured in-process via `TestClient` (excludes TCP/HTTP overhead) (`eval/results/run_20261230T162628Z/README.md`, `eval/results/run_20261231T153155Z/README.md`).
 - **`notes_text` excluded from headline:** benign remarks and footer text can differ from `gold_invoice.notes_text` (`eval/NOTES.md`, `eval/results_images/run_20270101T154642Z/mismatches.md`).
+
+## Phone photo spot check
+- 4 phone photos of synthetic invoices shown on a laptop screen (SYN-018, 023, 025, 026) were sent to /extract by hand. invoice_no, invoice_date, po_number, total_amount, bank_account and ifsc matched the gold values in 4/4 (manual comparison, not a saved eval run). Printed bills were not tested; 4 photos are too few to estimate accuracy.
