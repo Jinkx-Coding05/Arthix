@@ -1,0 +1,242 @@
+{
+  "SYN-007_clean.jpg": {
+    "case_id": "SYN-007",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-007_photo.jpg": {
+    "case_id": "SYN-007",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-008_clean.jpg": {
+    "case_id": "SYN-008",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-008_photo.jpg": {
+    "case_id": "SYN-008",
+    "language": "mr",
+    "variant": "photo"
+  },
+  "SYN-015_clean.jpg": {
+    "case_id": "SYN-015",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-015_photo.jpg": {
+    "case_id": "SYN-015",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-016_clean.jpg": {
+    "case_id": "SYN-016",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-016_photo.jpg": {
+    "case_id": "SYN-016",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-018_clean.jpg": {
+    "case_id": "SYN-018",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-018_photo.jpg": {
+    "case_id": "SYN-018",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-023_clean.jpg": {
+    "case_id": "SYN-023",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-023_photo.jpg": {
+    "case_id": "SYN-023",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-025_clean.jpg": {
+    "case_id": "SYN-025",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-025_photo.jpg": {
+    "case_id": "SYN-025",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-026_clean.jpg": {
+    "case_id": "SYN-026",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-026_photo.jpg": {
+    "case_id": "SYN-026",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-031_clean.jpg": {
+    "case_id": "SYN-031",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-031_photo.jpg": {
+    "case_id": "SYN-031",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-032_clean.jpg": {
+    "case_id": "SYN-032",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-032_photo.jpg": {
+    "case_id": "SYN-032",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-034_clean.jpg": {
+    "case_id": "SYN-034",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-034_photo.jpg": {
+    "case_id": "SYN-034",
+    "language": "mr",
+    "variant": "photo"
+  },
+  "SYN-035_clean.jpg": {
+    "case_id": "SYN-035",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-035_photo.jpg": {
+    "case_id": "SYN-035",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-039_clean.jpg": {
+    "case_id": "SYN-039",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-039_photo.jpg": {
+    "case_id": "SYN-039",
+    "language": "mr",
+    "variant": "photo"
+  },
+  "SYN-043_clean.jpg": {
+    "case_id": "SYN-043",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-043_photo.jpg": {
+    "case_id": "SYN-043",
+    "language": "mr",
+    "variant": "photo"
+  },
+  "SYN-049_clean.jpg": {
+    "case_id": "SYN-049",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-049_photo.jpg": {
+    "case_id": "SYN-049",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-051_clean.jpg": {
+    "case_id": "SYN-051",
+    "language": "en",
+    "variant": "clean"
+  },
+  "SYN-051_photo.jpg": {
+    "case_id": "SYN-051",
+    "language": "en",
+    "variant": "photo"
+  },
+  "SYN-056_clean.jpg": {
+    "case_id": "SYN-056",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-056_photo.jpg": {
+    "case_id": "SYN-056",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-063_clean.jpg": {
+    "case_id": "SYN-063",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-063_photo.jpg": {
+    "case_id": "SYN-063",
+    "language": "mr",
+    "variant": "photo"
+  },
+  "SYN-076_clean.jpg": {
+    "case_id": "SYN-076",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-076_photo.jpg": {
+    "case_id": "SYN-076",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-083_clean.jpg": {
+    "case_id": "SYN-083",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-083_photo.jpg": {
+    "case_id": "SYN-083",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-084_clean.jpg": {
+    "case_id": "SYN-084",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-084_photo.jpg": {
+    "case_id": "SYN-084",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-090_clean.jpg": {
+    "case_id": "SYN-090",
+    "language": "hi",
+    "variant": "clean"
+  },
+  "SYN-090_photo.jpg": {
+    "case_id": "SYN-090",
+    "language": "hi",
+    "variant": "photo"
+  },
+  "SYN-091_clean.jpg": {
+    "case_id": "SYN-091",
+    "language": "mixed",
+    "variant": "clean"
+  },
+  "SYN-091_photo.jpg": {
+    "case_id": "SYN-091",
+    "language": "mixed",
+    "variant": "photo"
+  },
+  "SYN-094_clean.jpg": {
+    "case_id": "SYN-094",
+    "language": "mr",
+    "variant": "clean"
+  },
+  "SYN-094_photo.jpg": {
+    "case_id": "SYN-094",
+    "language": "mr",
+    "variant": "photo"
+  }
+}
