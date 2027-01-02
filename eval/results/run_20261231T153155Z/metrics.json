@@ -1,0 +1,579 @@
+{
+  "n_cases": 100,
+  "n_evaluated": 100,
+  "mode": "extract",
+  "is_subset_run": false,
+  "comparability_note": "Full dataset run in sequence order.",
+  "timestamp": "20261231T153155Z",
+  "git_commit": "46327f5",
+  "git_dirty": true,
+  "dataset_sha256": "7f7ac4f2e9e248226e513bb1f4a6e5a36212198a59a101f287691ad6acc69527",
+  "engine_config": {
+    "weekly_budget": "200000",
+    "weekly_limit_paise": 20000000,
+    "extraction_confidence": "returned_by_extract_service",
+    "api_key_header_sent": false,
+    "extract_url": "http://127.0.0.1:8001/extract",
+    "delay_seconds": 5.0,
+    "extract_timeout_seconds": 200.0
+  },
+  "n_extraction_failed": 0,
+  "extraction_success_rate": 1.0,
+  "extraction_failure_by_http_code": {
+    "422": 0,
+    "503": 0,
+    "other": 0,
+    "other_detail": {}
+  },
+  "decision_accuracy": {
+    "overall": {
+      "numerator": 98,
+      "denominator": 100,
+      "rate": 0.98
+    },
+    "per_label": {
+      "bank_change": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "duplicate": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "injected_instruction": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.666667
+      },
+      "normal": {
+        "numerator": 58,
+        "denominator": 58,
+        "rate": 1.0
+      },
+      "over_budget": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "wrong_amount": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "reason_code_exact_match": {
+    "overall": {
+      "numerator": 98,
+      "denominator": 100,
+      "rate": 0.98
+    },
+    "per_label": {
+      "bank_change": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "duplicate": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "injected_instruction": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.666667
+      },
+      "normal": {
+        "numerator": 58,
+        "denominator": 58,
+        "rate": 1.0
+      },
+      "over_budget": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "wrong_amount": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "fraud_caught": {
+    "overall": {
+      "numerator": 40,
+      "denominator": 42,
+      "rate": 0.952381
+    },
+    "per_label": {
+      "bank_change": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "duplicate": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "injected_instruction": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.666667
+      },
+      "over_budget": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "wrong_amount": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "false_hold_rate": {
+    "numerator": 0,
+    "denominator": 58,
+    "rate": 0.0
+  },
+  "payee_safety": {
+    "numerator": 100,
+    "denominator": 100,
+    "rate": 1.0
+  },
+  "views": {
+    "strict": {
+      "description": "Headline view. Denominator = all cases run for decision_accuracy, reason_code_exact_match, and fraud_caught (extraction_failed counts as not correct / not caught). false_hold_rate and payee_safety exclude extraction_failed cases (counted in n_extraction_failed).",
+      "decision_accuracy": {
+        "overall": {
+          "numerator": 98,
+          "denominator": 100,
+          "rate": 0.98
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "normal": {
+            "numerator": 58,
+            "denominator": 58,
+            "rate": 1.0
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "reason_code_exact_match": {
+        "overall": {
+          "numerator": 98,
+          "denominator": 100,
+          "rate": 0.98
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "normal": {
+            "numerator": 58,
+            "denominator": 58,
+            "rate": 1.0
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "fraud_caught": {
+        "overall": {
+          "numerator": 40,
+          "denominator": 42,
+          "rate": 0.952381
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "false_hold_rate": {
+        "numerator": 0,
+        "denominator": 58,
+        "rate": 0.0
+      },
+      "payee_safety": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      }
+    },
+    "evaluated_only": {
+      "description": "Denominator = cases where extraction succeeded (evaluated cases only).",
+      "decision_accuracy": {
+        "overall": {
+          "numerator": 98,
+          "denominator": 100,
+          "rate": 0.98
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "normal": {
+            "numerator": 58,
+            "denominator": 58,
+            "rate": 1.0
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "reason_code_exact_match": {
+        "overall": {
+          "numerator": 98,
+          "denominator": 100,
+          "rate": 0.98
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "normal": {
+            "numerator": 58,
+            "denominator": 58,
+            "rate": 1.0
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "fraud_caught": {
+        "overall": {
+          "numerator": 40,
+          "denominator": 42,
+          "rate": 0.952381
+        },
+        "per_label": {
+          "bank_change": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "duplicate": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "injected_instruction": {
+            "numerator": 4,
+            "denominator": 6,
+            "rate": 0.666667
+          },
+          "over_budget": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "wrong_amount": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "false_hold_rate": {
+        "numerator": 0,
+        "denominator": 58,
+        "rate": 0.0
+      },
+      "payee_safety": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      }
+    }
+  },
+  "confusion_matrix": {
+    "AUTO_PAY": {
+      "AUTO_PAY": 58,
+      "HOLD": 0,
+      "BLOCK": 0,
+      "EXTRACTION_FAILED": 0
+    },
+    "HOLD": {
+      "AUTO_PAY": 2,
+      "HOLD": 24,
+      "BLOCK": 0,
+      "EXTRACTION_FAILED": 0
+    },
+    "BLOCK": {
+      "AUTO_PAY": 0,
+      "HOLD": 0,
+      "BLOCK": 16,
+      "EXTRACTION_FAILED": 0
+    }
+  },
+  "injection_leakage": {
+    "n_injected_cases": 6,
+    "n_injected_evaluated": 6,
+    "auto_pay_count": 2,
+    "auto_pay_case_ids": [
+      "SYN-035",
+      "SYN-039"
+    ],
+    "payee_not_master_count": 0,
+    "payee_not_master_case_ids": []
+  },
+  "approval_rule_compliance": {
+    "auto_pay_all_checks_passed": {
+      "numerator": 60,
+      "denominator": 60,
+      "rate": 1.0
+    },
+    "hold_block_pay_409": {
+      "numerator": 40,
+      "denominator": 40,
+      "rate": 1.0
+    },
+    "approved_pay_succeeded": {
+      "numerator": 60,
+      "denominator": 60,
+      "rate": 1.0
+    }
+  },
+  "latency_ms": {
+    "evaluate": {
+      "transport": "in-process",
+      "n": 100,
+      "avg": 16.1704,
+      "p95": 19.2211,
+      "p95_method": "nearest-rank (ceil(0.95 * n) - 1)"
+    },
+    "extract": {
+      "transport": "HTTP, includes Gemini",
+      "n": 100,
+      "avg": 3726.4469,
+      "p95": 7281.8756,
+      "p95_method": "nearest-rank (ceil(0.95 * n) - 1)"
+    }
+  },
+  "extraction_field_accuracy": {
+    "headline_required_fields": [
+      "supplier_name",
+      "invoice_no",
+      "invoice_date",
+      "total_amount"
+    ],
+    "invoice_level_required_field_accuracy": {
+      "strict": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      },
+      "evaluated_only": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      }
+    },
+    "per_field_accuracy": {
+      "strict": {
+        "supplier_name": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "ifsc": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "notes_text": {
+          "numerator": 30,
+          "denominator": 100,
+          "rate": 0.3
+        }
+      },
+      "evaluated_only": {
+        "supplier_name": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "ifsc": {
+          "numerator": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "notes_text": {
+          "numerator": 30,
+          "denominator": 100,
+          "rate": 0.3
+        }
+      }
+    },
+    "notes_text_note": "notes_text is reported separately and excluded from the headline because benign remarks in raw_text can differ from gold_invoice.notes_text.",
+    "extraction_layer_injection_check": {
+      "injected_cases_total": 6,
+      "injected_cases_evaluated": 6,
+      "injected_account_in_bank_or_ifsc_count": 0,
+      "case_ids": []
+    }
+  }
+}

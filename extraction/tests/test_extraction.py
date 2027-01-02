@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import logging
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -497,3 +498,236 @@ def test_ast_no_forbidden_imports_in_extraction() -> None:
                         violations.append(f"{py_file}:{node.lineno} imports {alias.name}")
 
     assert not violations, "Forbidden imports found:\n" + "\n".join(violations)
+
+
+def test_upstream_generic_error_logs_class_name_and_hides_secrets(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    sentinel_exc = "SENTINEL-EXC-SECRET-XYZ-111"
+    sentinel_req = "SENTINEL-REQ-INVOICE-BODY-222"
+
+    class CustomUpstreamBoom(RuntimeError):
+        pass
+
+    fake = FakeClient([CustomUpstreamBoom(f"leaky details {sentinel_exc}")])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    with caplog.at_level(logging.WARNING, logger="arthix.extraction"):
+        resp = client.post("/extract", json={"text": f"Invoice {sentinel_req}"})
+
+    assert resp.status_code == 503
+    assert resp.json() == {"detail": "Extraction service unavailable: upstream error"}
+    assert sentinel_exc not in resp.text
+    assert sentinel_req not in resp.text
+
+    matching = [r for r in caplog.records if r.name == "arthix.extraction"]
+    assert len(matching) == 1
+    record = matching[0]
+    assert record.levelno == logging.WARNING
+    msg = record.getMessage()
+    assert "CustomUpstreamBoom" in msg
+    assert "attempt=1" in msg
+    assert "status_code=" not in msg
+    assert sentinel_exc not in msg
+    assert sentinel_req not in msg
+    assert FAKE_KEY not in msg
+
+
+def test_upstream_error_with_status_code_logs_code_without_secret(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    sentinel_exc = "SENTINEL-APIERR-SECRET-333"
+    sentinel_req = "SENTINEL-REQ-SECRET-444"
+    api_err = errors.APIError(
+        429,
+        {
+            "error": {
+                "code": 429,
+                "status": "RESOURCE_EXHAUSTED",
+                "message": f"quota {sentinel_exc}",
+            }
+        },
+    )
+    fake = FakeClient([api_err])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    with caplog.at_level(logging.WARNING, logger="arthix.extraction"):
+        resp = client.post("/extract", json={"text": f"Invoice {sentinel_req}"})
+
+    assert resp.status_code == 503
+    assert resp.json() == {"detail": "Extraction service unavailable: quota exceeded"}
+    matching = [r for r in caplog.records if r.name == "arthix.extraction"]
+    assert len(matching) == 1
+    msg = matching[0].getMessage()
+    assert matching[0].levelno == logging.WARNING
+    assert "APIError" in msg
+    assert "status_code=429" in msg
+    assert "attempt=1" in msg
+    assert sentinel_exc not in msg
+    assert sentinel_req not in msg
+    assert FAKE_KEY not in msg
+
+
+def test_retry_path_logs_attempt_and_exc_class_without_secret(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    sentinel_resp = "SENTINEL-MODEL-OUTPUT-555"
+    sentinel_req = "SENTINEL-REQ-RETRY-666"
+    fake = FakeClient([f"not json {sentinel_resp}", _valid_payload()])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    with caplog.at_level(logging.WARNING, logger="arthix.extraction"):
+        resp = client.post("/extract", json={"text": f"Invoice {sentinel_req}"})
+
+    assert resp.status_code == 200
+    assert len(fake.models.calls) == 2
+    matching = [r for r in caplog.records if r.name == "arthix.extraction"]
+    assert len(matching) == 1
+    msg = matching[0].getMessage()
+    assert matching[0].levelno == logging.WARNING
+    assert "attempt=1" in msg
+    assert "ValueError" in msg
+    assert sentinel_resp not in msg
+    assert sentinel_req not in msg
+    assert FAKE_KEY not in msg
+
+
+def test_503_then_success_retries_with_backoff_and_returns_200(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    sentinel_exc = "SENTINEL-503-EXC-777"
+    sentinel_req = "SENTINEL-503-REQ-888"
+    sleeps: list[float] = []
+    monkeypatch.setattr("extraction.extractor.time.sleep", sleeps.append)
+
+    err_503 = errors.ServerError(
+        503,
+        {
+            "error": {
+                "code": 503,
+                "status": "UNAVAILABLE",
+                "message": f"overloaded {sentinel_exc}",
+            }
+        },
+    )
+    fake = FakeClient([err_503, _valid_payload()])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    with caplog.at_level(logging.WARNING, logger="arthix.extraction"):
+        resp = client.post("/extract", json={"text": f"Invoice {sentinel_req}"})
+
+    assert resp.status_code == 200
+    assert resp.json()["invoice"]["total_amount"] == "1234.56"
+    assert len(fake.models.calls) == 2
+    assert sleeps == [2]
+
+    matching = [r for r in caplog.records if r.name == "arthix.extraction"]
+    assert len(matching) == 1
+    msg = matching[0].getMessage()
+    assert matching[0].levelno == logging.WARNING
+    assert "attempt=1" in msg
+    assert "ServerError" in msg
+    assert "status_code=503" in msg
+    assert sentinel_exc not in msg
+    assert sentinel_req not in msg
+    assert FAKE_KEY not in msg
+
+
+def test_503_three_times_returns_503_after_three_calls_and_logs_without_secret(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    sentinel_exc = "SENTINEL-503-FAIL-999"
+    sentinel_req = "SENTINEL-503-BODY-000"
+    sleeps: list[float] = []
+    monkeypatch.setattr("extraction.extractor.time.sleep", sleeps.append)
+
+    def _make_503() -> errors.ServerError:
+        return errors.ServerError(
+            503,
+            {
+                "error": {
+                    "code": 503,
+                    "status": "UNAVAILABLE",
+                    "message": f"unavailable {sentinel_exc}",
+                }
+            },
+        )
+
+    fake = FakeClient([_make_503(), _make_503(), _make_503()])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    with caplog.at_level(logging.WARNING, logger="arthix.extraction"):
+        resp = client.post("/extract", json={"text": f"Invoice {sentinel_req}"})
+
+    assert resp.status_code == 503
+    assert resp.json() == {"detail": "Extraction service unavailable: upstream error"}
+    assert len(fake.models.calls) == 3
+    assert sleeps == [2, 4]
+    assert sentinel_exc not in resp.text
+    assert sentinel_req not in resp.text
+    assert FAKE_KEY not in resp.text
+    cache_dir = tmp_path / "cache"
+    assert not cache_dir.exists() or list(cache_dir.iterdir()) == []
+
+    matching = [r for r in caplog.records if r.name == "arthix.extraction"]
+    assert len(matching) == 3
+    for idx, record in enumerate(matching, start=1):
+        assert record.levelno == logging.WARNING
+        msg = record.getMessage()
+        assert f"attempt={idx}" in msg
+        assert "ServerError" in msg
+        assert "status_code=503" in msg
+        assert sentinel_exc not in msg
+        assert sentinel_req not in msg
+        assert FAKE_KEY not in msg
+
+
+def test_429_does_not_retry_and_does_not_sleep(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sleeps: list[float] = []
+    monkeypatch.setattr("extraction.extractor.time.sleep", sleeps.append)
+
+    err_429 = errors.APIError(
+        429,
+        {
+            "error": {
+                "code": 429,
+                "status": "RESOURCE_EXHAUSTED",
+                "message": f"quota {FAKE_KEY}",
+            }
+        },
+    )
+    fake = FakeClient([err_429])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    resp = client.post("/extract", json={"text": "rate limited invoice"})
+    assert resp.status_code == 503
+    assert len(fake.models.calls) == 1
+    assert sleeps == []
+
+
+def test_503_retry_does_not_consume_validation_retry(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sleeps: list[float] = []
+    monkeypatch.setattr("extraction.extractor.time.sleep", sleeps.append)
+
+    err_503 = errors.ServerError(
+        503,
+        {"error": {"code": 503, "status": "UNAVAILABLE", "message": "temporary"}},
+    )
+    fake = FakeClient([err_503, "{bad json", _valid_payload()])
+    client, _ = _make_test_client(tmp_path, fake)
+
+    resp = client.post("/extract", json={"text": "transient then invalid then ok"})
+    assert resp.status_code == 200
+    assert resp.json()["invoice"]["total_amount"] == "1234.56"
+    assert len(fake.models.calls) == 3
+    assert sleeps == [2]

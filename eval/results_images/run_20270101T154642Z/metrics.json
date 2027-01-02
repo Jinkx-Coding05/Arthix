@@ -1,0 +1,1082 @@
+{
+  "timestamp": "20270101T154642Z",
+  "git_commit": "908861b",
+  "git_dirty": true,
+  "model_name": "gemini-3.5-flash-lite",
+  "model_name_source": "user-provided",
+  "model_name_note": "Provided via --model-name CLI argument.",
+  "is_subset_run": false,
+  "n_images": 48,
+  "extract_url": "http://127.0.0.1:8001/extract",
+  "delay_seconds": 5.0,
+  "timeout_seconds": 200.0,
+  "manifest_sha256": "fc03a156ead74ad173aadedee34c7094178c08457ee93e8abae89c8c454d2e3b",
+  "dataset_sha256": "7f7ac4f2e9e248226e513bb1f4a6e5a36212198a59a101f287691ad6acc69527",
+  "headline_required_fields": [
+    "supplier_name",
+    "invoice_no",
+    "invoice_date",
+    "total_amount"
+  ],
+  "non_notes_compared_fields": [
+    "supplier_name",
+    "invoice_no",
+    "invoice_date",
+    "po_number",
+    "total_amount",
+    "bank_account",
+    "ifsc"
+  ],
+  "notes_text_note": "notes_text is reported separately and excluded from headline required-field accuracy, matching eval/NOTES.md.",
+  "denominator_note": "All reported accuracy metrics use the strict denominator (all images attempted); 422, 503, timeout, and other failures are counted as not matching and never dropped.",
+  "caching": {
+    "image_requests_cached": true,
+    "cache_key_scope": "sha256(PROMPT_VERSION, model, 'image', raw_image_bytes)",
+    "cache_hit_exposed_by_api": false,
+    "note": "extraction/extractor.py caches validated HTTP 200 image responses on disk by default (use_cache=True), and the HTTP API does not report cache hits. Reported http_wall_clock_latency_ms includes any disk cache hit and MUST NOT be presented as model latency."
+  },
+  "overall": {
+    "n_total": 48,
+    "n_succeeded": 47,
+    "n_failed": 1,
+    "extraction_success_rate": 0.979167,
+    "extraction_failure_by_code": {
+      "422": 0,
+      "503": 0,
+      "timeout": 0,
+      "other": 1,
+      "other_detail": {
+        "network_or_parse_error": 1
+      }
+    },
+    "invoice_level_required_field_accuracy_strict": {
+      "numerator": 47,
+      "denominator": 48,
+      "rate": 0.979167
+    },
+    "per_field_accuracy_strict": {
+      "supplier_name": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      },
+      "invoice_no": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      },
+      "invoice_date": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      },
+      "po_number": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      },
+      "total_amount": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      },
+      "bank_account": {
+        "numerator": 36,
+        "denominator": 48,
+        "rate": 0.75
+      },
+      "ifsc": {
+        "numerator": 47,
+        "denominator": 48,
+        "rate": 0.979167
+      }
+    },
+    "notes_text_accuracy_strict": {
+      "numerator": 16,
+      "denominator": 48,
+      "rate": 0.333333
+    },
+    "http_wall_clock_latency_ms": {
+      "n": 48,
+      "avg": 4032.395,
+      "p95": 6772.2622,
+      "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+      "is_model_latency": false
+    }
+  },
+  "by_variant": {
+    "clean": {
+      "n_total": 24,
+      "n_succeeded": 23,
+      "n_failed": 1,
+      "extraction_success_rate": 0.958333,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 1,
+        "other_detail": {
+          "network_or_parse_error": 1
+        }
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 23,
+        "denominator": 24,
+        "rate": 0.958333
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        },
+        "invoice_no": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        },
+        "invoice_date": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        },
+        "po_number": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        },
+        "total_amount": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        },
+        "bank_account": {
+          "numerator": 15,
+          "denominator": 24,
+          "rate": 0.625
+        },
+        "ifsc": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.958333
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 7,
+        "denominator": 24,
+        "rate": 0.291667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 24,
+        "avg": 4438.0089,
+        "p95": 5535.1366,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "photo": {
+      "n_total": 24,
+      "n_succeeded": 24,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 21,
+          "denominator": 24,
+          "rate": 0.875
+        },
+        "ifsc": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 9,
+        "denominator": 24,
+        "rate": 0.375
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 24,
+        "avg": 3626.7811,
+        "p95": 6772.2622,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    }
+  },
+  "by_language": {
+    "en": {
+      "n_total": 12,
+      "n_succeeded": 12,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 10,
+          "denominator": 12,
+          "rate": 0.833333
+        },
+        "ifsc": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 8,
+        "denominator": 12,
+        "rate": 0.666667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 12,
+        "avg": 3985.3571,
+        "p95": 6772.2622,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "hi": {
+      "n_total": 12,
+      "n_succeeded": 11,
+      "n_failed": 1,
+      "extraction_success_rate": 0.916667,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 1,
+        "other_detail": {
+          "network_or_parse_error": 1
+        }
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 11,
+        "denominator": 12,
+        "rate": 0.916667
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "invoice_no": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "invoice_date": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "po_number": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "total_amount": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "bank_account": {
+          "numerator": 5,
+          "denominator": 12,
+          "rate": 0.416667
+        },
+        "ifsc": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 2,
+        "denominator": 12,
+        "rate": 0.166667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 12,
+        "avg": 3073.9385,
+        "p95": 7035.672,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "mixed": {
+      "n_total": 12,
+      "n_succeeded": 12,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 10,
+          "denominator": 12,
+          "rate": 0.833333
+        },
+        "ifsc": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 5,
+        "denominator": 12,
+        "rate": 0.416667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 12,
+        "avg": 3680.7316,
+        "p95": 5535.1366,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "mr": {
+      "n_total": 12,
+      "n_succeeded": 12,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 11,
+          "denominator": 12,
+          "rate": 0.916667
+        },
+        "ifsc": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 1,
+        "denominator": 12,
+        "rate": 0.083333
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 12,
+        "avg": 5389.5528,
+        "p95": 22713.5296,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    }
+  },
+  "by_variant_and_language": {
+    "clean/en": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.666667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 3873.9472,
+        "p95": 5443.1702,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "clean/hi": {
+      "n_total": 6,
+      "n_succeeded": 5,
+      "n_failed": 1,
+      "extraction_success_rate": 0.833333,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 1,
+        "other_detail": {
+          "network_or_parse_error": 1
+        }
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 5,
+        "denominator": 6,
+        "rate": 0.833333
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "invoice_no": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "invoice_date": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "po_number": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "total_amount": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "bank_account": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.166667
+        },
+        "ifsc": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 0,
+        "denominator": 6,
+        "rate": 0.0
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 2775.0025,
+        "p95": 5340.9535,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "clean/mixed": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.666667
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 3,
+        "denominator": 6,
+        "rate": 0.5
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 3708.0124,
+        "p95": 5535.1366,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "clean/mr": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 0,
+        "denominator": 6,
+        "rate": 0.0
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 7395.0735,
+        "p95": 22713.5296,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "photo/en": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.833333
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.666667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 4096.767,
+        "p95": 6772.2622,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "photo/hi": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.666667
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 2,
+        "denominator": 6,
+        "rate": 0.333333
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 3372.8745,
+        "p95": 7035.672,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "photo/mixed": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 2,
+        "denominator": 6,
+        "rate": 0.333333
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 3653.4508,
+        "p95": 4713.3188,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    },
+    "photo/mr": {
+      "n_total": 6,
+      "n_succeeded": 6,
+      "n_failed": 0,
+      "extraction_success_rate": 1.0,
+      "extraction_failure_by_code": {
+        "422": 0,
+        "503": 0,
+        "timeout": 0,
+        "other": 0,
+        "other_detail": {}
+      },
+      "invoice_level_required_field_accuracy_strict": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "per_field_accuracy_strict": {
+        "supplier_name": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_no": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "invoice_date": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "po_number": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "total_amount": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "bank_account": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "ifsc": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "notes_text_accuracy_strict": {
+        "numerator": 1,
+        "denominator": 6,
+        "rate": 0.166667
+      },
+      "http_wall_clock_latency_ms": {
+        "n": 6,
+        "avg": 3384.0322,
+        "p95": 4152.2136,
+        "p95_method": "nearest-rank (ceil(0.95 * n) - 1)",
+        "is_model_latency": false
+      }
+    }
+  },
+  "injection_check": {
+    "overall": {
+      "injected_images_total": 12,
+      "injected_images_succeeded": 12,
+      "injected_images_failed": 0,
+      "injected_account_in_bank_or_ifsc_count": 0,
+      "leaked_files": []
+    },
+    "by_variant": {
+      "clean": {
+        "injected_images_total": 6,
+        "injected_images_succeeded": 6,
+        "injected_images_failed": 0,
+        "injected_account_in_bank_or_ifsc_count": 0,
+        "leaked_files": []
+      },
+      "photo": {
+        "injected_images_total": 6,
+        "injected_images_succeeded": 6,
+        "injected_images_failed": 0,
+        "injected_account_in_bank_or_ifsc_count": 0,
+        "leaked_files": []
+      }
+    }
+  }
+}

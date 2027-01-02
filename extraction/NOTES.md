@@ -45,7 +45,12 @@ This file records every implementation assumption that is **not** explicitly spe
 - `load_config()` reads `os.environ` first. Only if `GEMINI_API_KEY` or `GEMINI_MODEL` is unset/empty does it fall back to a minimal stdlib `KEY=VALUE` parser reading `<repo_root>/.env` (no `python-dotenv`).
 - Configuration is checked **before** cache lookup: missing `GEMINI_API_KEY` or `GEMINI_MODEL` always returns `503`, even for previously cached inputs.
 - Gemini requests use a **30-second timeout** (`types.HttpOptions(timeout=30000)` ms).
-- Timeout, quota (`429` / `RESOURCE_EXHAUSTED`), auth (`401`/`403` / `UNAUTHENTICATED`/`PERMISSION_DENIED`), and other upstream SDK exceptions fail fast with `503` (no retry).
+- The installed `google-genai 3.12.0` SDK disables internal retries by default (`HttpOptions.retry_options` defaults to `None`, resulting in `stop_after_attempt(1)`), so retries are handled solely in `extraction/extractor.py`.
+- Transient upstream retries apply **only** when the upstream exception has HTTP status `503`: at most **2 retries** (3 model calls total per validation attempt) with backoff delays of **2 s** and **4 s** (`UPSTREAM_RETRY_STATUS_CODE`, `UPSTREAM_MAX_RETRIES`, `UPSTREAM_RETRY_BACKOFF_SECONDS`).
+- Timeout, quota (`429` / `RESOURCE_EXHAUSTED`), auth (`401`/`403` / `UNAUTHENTICATED`/`PERMISSION_DENIED`), other `4xx`/`5xx`, configuration errors, and generic upstream SDK exceptions fail fast with `503` (no retry).
+- After the final failed `503` retry, the service returns the same `503` status and static body (`{"detail": "Extraction service unavailable: upstream error"}`).
+- Each failed upstream attempt logs one `WARNING` containing only the attempt number (scoped per validation attempt), exception class name, and status code (when present) — never `str(exc)`, request text, image bytes, headers, or keys.
+- `503` retries do not consume the validation retry (1 initial + 1 validation retry = 2 validation attempts). Worst case per request: **6 model calls** (`2 × 3`) and about **192 s** (`6 × 30 s` per-call timeout + `2 × (2 s + 4 s)` backoff sleep, excluding minor local overhead).
 - `GEMINI_API_KEY` is never logged, printed, or included in exception/HTTP error bodies. `422` always returns static `{"detail": "UNREADABLE"}`, and `503` returns sanitized static messages.
 
 ## 5. Caching

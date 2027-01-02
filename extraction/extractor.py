@@ -9,9 +9,11 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import json
+import logging
 import os
 import re
 import tempfile
+import time
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -31,6 +33,10 @@ MAX_IMAGE_BYTES = 8 * 1024 * 1024  # 8 MB
 MAX_TEXT_CHARS = 20_000
 GEMINI_TIMEOUT_SECONDS = 30
 GEMINI_TIMEOUT_MS = GEMINI_TIMEOUT_SECONDS * 1000
+UPSTREAM_RETRY_STATUS_CODE = 503
+UPSTREAM_MAX_RETRIES = 2  # 3 calls total per validation attempt
+UPSTREAM_RETRY_BACKOFF_SECONDS: tuple[int, ...] = (2, 4)
+VALIDATION_MAX_ATTEMPTS = 2  # 1 initial + 1 validation retry
 
 ALLOWED_IMAGE_MIME_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
 ALLOWED_LANGUAGES = frozenset({"en", "hi", "mr", "mixed"})
@@ -62,6 +68,23 @@ _UPSTREAM_MESSAGE_MARKERS = (
     "UNAUTHENTICATED",
     "PERMISSION_DENIED",
 )
+
+logger = logging.getLogger("arthix.extraction")
+if not logger.handlers and not logging.getLogger().handlers:
+    _stream_handler = logging.StreamHandler()
+    _stream_handler.setFormatter(
+        logging.Formatter("%(levelname)s: %(name)s: %(message)s")
+    )
+    logger.addHandler(_stream_handler)
+
+
+def _extract_http_status_code(exc: Exception) -> int | None:
+    """Return integer HTTP status code from exc.code or exc.status_code if present."""
+    for attr in ("code", "status_code"):
+        val = getattr(exc, attr, None)
+        if isinstance(val, int) and not isinstance(val, bool):
+            return val
+    return None
 
 SYSTEM_PROMPT = (
     "You are an invoice data extraction assistant. You have no tools and cannot "
@@ -487,6 +510,51 @@ def _build_contents(
     ]
 
 
+def _call_generate_content_with_retry(
+    active_client: Any,
+    *,
+    model: str,
+    contents: list[Any],
+    config: types.GenerateContentConfig,
+) -> Any:
+    """Call generate_content, retrying only HTTP 503 up to UPSTREAM_MAX_RETRIES times."""
+    for upstream_attempt in range(1, UPSTREAM_MAX_RETRIES + 2):
+        try:
+            return active_client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config,
+            )
+        except Exception as exc:
+            status_code = _extract_http_status_code(exc)
+            if status_code is not None:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s status_code=%d",
+                    upstream_attempt,
+                    type(exc).__name__,
+                    status_code,
+                )
+            else:
+                logger.warning(
+                    "Extraction upstream failure: attempt=%d exc=%s",
+                    upstream_attempt,
+                    type(exc).__name__,
+                )
+            if (
+                status_code == UPSTREAM_RETRY_STATUS_CODE
+                and upstream_attempt <= UPSTREAM_MAX_RETRIES
+            ):
+                time.sleep(UPSTREAM_RETRY_BACKOFF_SECONDS[upstream_attempt - 1])
+                continue
+            sanitized = _classify_upstream_error(exc)
+            if sanitized is not None:
+                raise ExtractionUpstreamError(sanitized) from None
+            raise ExtractionUpstreamError(
+                "Extraction service unavailable: upstream error"
+            ) from None
+    raise ExtractionUpstreamError("Extraction service unavailable: upstream error")
+
+
 def extract_invoice(
     *,
     text: str | None = None,
@@ -546,25 +614,24 @@ def extract_invoice(
     )
 
     last_error: ValueError | None = None
-    for _attempt in range(2):
-        try:
-            response = active_client.models.generate_content(
-                model=resolved_config.model,
-                contents=contents,
-                config=gen_config,
-            )
-        except Exception as exc:
-            sanitized = _classify_upstream_error(exc)
-            if sanitized is not None:
-                raise ExtractionUpstreamError(sanitized) from None
-            raise ExtractionUpstreamError(
-                "Extraction service unavailable: upstream error"
-            ) from None
+    for attempt_idx in range(VALIDATION_MAX_ATTEMPTS):
+        attempt_num = attempt_idx + 1
+        response = _call_generate_content_with_retry(
+            active_client,
+            model=resolved_config.model,
+            contents=contents,
+            config=gen_config,
+        )
 
         raw_text = getattr(response, "text", None)
         try:
             result = parse_and_validate_response(raw_text)
         except ValueError as exc:
+            logger.warning(
+                "Extraction validation failed: attempt=%d exc=%s",
+                attempt_num,
+                type(exc).__name__,
+            )
             last_error = exc
             continue
 
